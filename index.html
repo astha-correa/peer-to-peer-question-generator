@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>1:1 Question Generator</title>
+  <style>
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+    .question {
+      font-size: 16px;
+      margin: 12px 0;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: none;
+      background: #111827;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #000000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div id="q1" class="question">Click generate to get a question pair</div>
+    <div id="q2" class="question"></div>
+  </div>
+
+  <button onclick="generate()">🎲 Generate</button>
+
+  <script>
+    const pairs = [
+      ["What’s a tradition from your culture that brings people together?", "What’s a small joy that improves your day?"],
+      ["How do you like to structure your workday?", "What’s a holiday or celebration that’s meaningful to you?"],
+      ["What’s a fun fact about you that most coworkers don’t know?", "How do people typically show respect in your culture?"],
+      ["What’s one habit that helps you stay productive?", "What’s a cultural practice you’ve adopted from another place?"],
+      ["If you could instantly learn a new language, which one would you choose?", "How does your background influence how you approach teamwork?"],
+      ["What’s a tool or system that’s made your work easier?", "What’s a movie, show, or book from another culture you love?"],
+      ["What’s something people often misunderstand about your culture?", "What’s your favorite way to recharge after a long week?"],
+      ["How do you prefer to receive feedback?", "How does your culture view time, punctuality, or deadlines?"],
+      ["What’s a random fact you recently learned?", "What’s a cultural value you wish was more common in workplaces?"],
+      ["How do you usually prioritize tasks?", "What’s a place that feels like home to you?"]
+    ];
+
+    function generate() {
+      const pair = pairs[Math.floor(Math.random() * pairs.length)];
+      document.getElementById("q1").textContent = pair[0];
+      document.getElementById("q2").textContent = pair[1];
+    }
+  </script>
+
+</body>
+</html>
